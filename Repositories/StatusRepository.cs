@@ -23,5 +23,12 @@ namespace TaskFlow.Repositories
                     "dbo.usp_GetStatusIdByName", parameters, commandType: CommandType.StoredProcedure);
             }
         }
+        public async Task<IEnumerable<TaskFlow.Models.TaskStatus>> GetAllAsync()
+        {
+            using (var connection = _context.CreateConnection())
+            {
+                return await connection.QueryAsync<TaskFlow.Models.TaskStatus>("dbo.usp_GetTaskStatuses", commandType: CommandType.StoredProcedure);
+            }
+        }
     }
 }

@@ -49,5 +49,25 @@ namespace TaskFlow.Repositories
             }
         }
 
+        public async Task<bool> ExistsByEmailAsync(string email)
+        {
+            using (var connection = _context.CreateConnection())
+            {
+                var parameters = new { Email = email };
+                return await connection.QuerySingleAsync<bool>(
+                    "dbo.usp_UserExistsByEmail", parameters, commandType: CommandType.StoredProcedure);
+            }
+        }
+
+        public async Task<User> GetByIdAsync(int userId)
+        {
+            using (var connection = _context.CreateConnection())
+            {
+                var parameters = new { UserId = userId };
+                return await connection.QuerySingleOrDefaultAsync<User>(
+                    "dbo.usp_GetUserById", parameters, commandType: CommandType.StoredProcedure);
+            }
+        }
+
     }
 }
