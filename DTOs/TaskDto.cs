@@ -20,6 +20,7 @@
         public DateTime CreatedAt { get; set; }      // Añadido
         public string? AdditionalInfo { get; set; }   // Añadido
         public string? Priority { get; set; }         // Añadido
-        public string? Tags { get; set; }             // Añadido
+        public DateTime? EstimatedEndDate { get; set; } // Usamos DateTime? para permitir nulos
+        public string? Tags { get; set; }             // Añadido Tags se recibirá como un string con formato de array JSON: "[\"UI\", \"Design\"]"
     }
 }
